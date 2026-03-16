@@ -1,0 +1,2 @@
+class DuplicateEventIdError(Exception):
+    pass
