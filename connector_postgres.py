@@ -24,7 +24,8 @@ def initialize_database() -> None:
                         event_type IN ('product_view', 'add_to_cart', 'purchase')
                     ),
                     product_id TEXT NOT NULL
-                )
+                );
+                CREATE INDEX IF NOT EXISTS idx_events_user_id ON events (user_id);
                 """
             )
         connection.commit()
